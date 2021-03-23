@@ -95,7 +95,7 @@ AFL_KILL_SIGNAL=15 ./AFLplusplus/afl-fuzz -i input -o output -- \
 
 # Fuzzing the kernel (or kernel-driver) with no source-access
 
-If you don't have the ability to recompile your target you can use `breakpoints` as your harness. You will want to use `windbg` to set the breakpoints in your target that will mark the beginning and end of the code you are fuzzing. To be able to attach windbg remotely to your VM you'll need 2 Windows VMs: one that you will fuzz (target VM) and the other where you are running `windbg`. The VM config for both needs to contain the option `serial = pty` and you'll need `socat` installed.
+If you don't have the ability to recompile your target you can use `breakpoints` as your harness. You will want to use `windbg` to set the breakpoints in your target that will mark the beginning and end of the code you are fuzzing. To be able to attach windbg remotely to your VM you'll need 2 Windows VMs: one that you will fuzz (target VM) and the other where you are running `windbg`. The VM config for both needs to contain the option `serial = 'pty'` and you'll need `socat` installed.
 
 1. Boot your VM that will run `windbg`, start `windbg` and press `CTRL+K` to open the debug menu, select COM as your target and hit OK.
 2. Boot your target VM, open a `cmd.exe` prompt with Administrator privileges and run:
