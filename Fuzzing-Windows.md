@@ -128,7 +128,7 @@ echo -n -e '\xCC' > cc
 ./rwmem --domid <target_domid> --write <end_harness> --file cc --limit 1
 ```
 
-To figure out where to place the end harness manually may require additional information. For example to place it at the address where a function returns to you want to catch the function's entry (for example `bu sioctl!SioctlDeviceControl`). When kfx catches the start breakpoint run `xen-hvmctm <target_domid>` and check what the address is in the RSP register (for example `rsp 0xffff82021097f688`).
+To figure out where to place the end harness manually may require additional information. For example to place it at the address where a function returns to you want to catch the function's entry (for example `bu sioctl!SioctlDeviceControl`). When kfx catches the start breakpoint run `xen-hvmctx <target_domid> | grep rsp` and check what the address is in the RSP register (for example `rsp 0xffff82021097f688`).
 
 Use `rwmem` to figure out what's the return address is by checking the value on the stack where rsp points to:
 ```
