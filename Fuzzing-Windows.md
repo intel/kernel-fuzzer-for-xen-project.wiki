@@ -23,7 +23,7 @@ python3 volatility3/volatility/framework/symbols/windows/pdbconv.py --guid 3fcc5
 
 # Fuzzing a kernel driver with source-access
 
-When you have the ability to recompile your target you can use the standard `cpuid` harness to mark the beginning and end of the code you want to fuzz. You can take a look at the [testmodule_win](https://github.com/intel/kernel-fuzzer-for-xen-project/blob/master/testmodule_win) sample driver that includes the `cpuid` harness you can compile into your target:
+When you have the ability to recompile your target you can use the standard `cpuid` harness to mark the beginning and end of the code you want to fuzz. Follow the setup steps from the official Microsoft documentation to set up the Visual Studio environment for WDK: [Download the Windows Driver Kit (WDK)](https://docs.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk). You can take a look at the [testmodule_win](https://github.com/intel/kernel-fuzzer-for-xen-project/blob/master/testmodule_win) sample driver that includes the `cpuid` harness you can compile into your target:
 
 ```
 TITLE kfx harness
