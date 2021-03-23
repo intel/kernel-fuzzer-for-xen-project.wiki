@@ -18,7 +18,10 @@ Note the PDB GUID and Kernel filename
 
 5. Use Volatility3's pdbconv to grab the PDB and convert it to JSON:
 ```
-python3 volatility3/volatility/framework/symbols/windows/pdbconv.py --guid 3fcc539ff307dd2d9c509206d352b9aa1 -p ntkrnlmp.pdb -o windows10.json
+python3 volatility3/volatility/framework/symbols/windows/pdbconv.py \
+    --guid 3fcc539ff307dd2d9c509206d352b9aa1 \
+    -p ntkrnlmp.pdb \
+    -o windows10.json
 ```
 
 # Fuzzing a kernel driver with source-access
