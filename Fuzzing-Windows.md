@@ -73,6 +73,12 @@ harness_extended ENDP
 END
 ```
 
+Make sure you enable loading of the test kernel module in your VM by running the following commands and then rebooting your VM:
+```
+bcdedit /set nointegritychecks on
+bcdedit /set testsigning on
+```
+
 The setup and fuzzing phase are the same as when fuzzing Linux. In order to override the default built-in Linux sink points, you can specify `--sink` on the `kfx` command line to specify the functions you want to report as crash. For example, in the following we'll report all calls to KiDispatchException as a crash to AFL:
 
 ```
