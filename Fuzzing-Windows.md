@@ -109,16 +109,33 @@ bcdedit /dbgsettings serial debugport:1 baudrate:115200
 4. Run `scripts/serial-bridge.sh` from this repository with the names of the VMs. For example `./scripts/serial-bridge.sh windows10-1 windows10-2`.
 5. As the target VM is booting the `windbg` session will activate.
 4. Select the `Debug -> Break` option in `windbg` to activate debugging (you can also wait till Windows finished booting completely).
-5. Place your breakpoint(s) into the target (for example `bu sioctl!SioctlDeviceControl`)
+5. Place a breakpoint into the target where you want to start fuzzing at (for example `bu sioctl!SioctlDeviceControl`)
 6. Resume the VM `Debug -> Go`
 7. Trigger the execution of your target
 8. When the start breakpoint is caught by `windbg` note what the first byte is at your target RIP
-9. Resume the VM `Debug -> Go`
-10. Start kfx in dom0 with `--setup --harness breakpoint --start-byte <first_byte>` where <first_byte> is the byte you found above in hex (for example `0x48`)
-11. Trigger the execution of your target again
-12. kfx will catch when the breakpoint triggers now instead of windbg
-13. You can start fuzzing your target
+9. Place a breakpoint into the target where you want to stop fuzzing at (make sure it's not in the fast-path of the kernel's normal execution, you want the end breakpoint to trigger only if the start breakpoint triggers as well)
+10. Resume the VM `Debug -> Go`
+11. Start kfx in dom0 with `--setup --harness breakpoint --start-byte <first_byte>` where <first_byte> is the byte you found above in hex (for example `0x48`)
+12. Trigger the execution of your target again
+13. kfx will catch when the breakpoint triggers now instead of windbg
+14. You can start fuzzing your target
 
+The above process assumes your target code (including your start and end breakpoints) only execute when you manually trigger them. In case you need to place your end breakpoint into a location that's in the kernel's execution fast-path, then you'll not be able to place it directly with `windbg`. You can still place the start breakpoint with `windbg`. Catch the start breakpoint with `kfx --setup` as noted above, and use `rwmem` to write the end breakpoint into the VM.
 
+```
+echo -n -e '\xCC' > cc
+./rwmem --domid <target_domid> --read <end_harness> --file backup --limit 1
+./rwmem --domid <target_domid> --write <end_harness> --file cc --limit 1
+```
+
+To figure out where to place the end harness manually may require additional information. For example to place it at the address where a function returns to you want to catch the function's entry (for example `bu sioctl!SioctlDeviceControl`). When kfx catches the start breakpoint run `xen-hvmctm <target_domid>` and check what the address is in the RSP register (for example `rsp 0xffff82021097f688`).
+
+Use `rwmem` to figure out what's the return address is by checking the value on the stack where rsp points to:
+```
+./rwmem --domid <target_domid> --read <rsp_value> --limit 8 --file ret
+xxd -e ret | awk '{ print "0x" $3 $2 }'
+```
+
+Once you know what the return address is you can use rwmem as described above to write the breakpoint (cc) into that address to be your end harness. Once you are finished fuzzing, you will want to remove the end harness breakpoint you manually placed by writing the original byte saved in the `backup` file above.
 
 
