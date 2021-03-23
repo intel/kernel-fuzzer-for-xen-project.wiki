@@ -93,3 +93,32 @@ AFL_KILL_SIGNAL=15 ./AFLplusplus/afl-fuzz -i input -o output -- \
     --sink KiDispatchException
 ```
 
+# Fuzzing the kernel (or kernel-driver) with no source-access
+
+If you don't have the ability to recompile your target you can use `breakpoints` as your harness. You will want to use `windbg` to set the breakpoints in your target that will mark the beginning and end of the code you are fuzzing. To be able to attach windbg remotely to your VM you'll need 2 Windows VMs: one that you will fuzz (target VM) and the other where you are running `windbg`. The VM config for both needs to contain the option `serial = pty` and you'll need `socat` installed.
+
+1. Boot your VM that will run `windbg`, start `windbg` and press `CTRL+K` to open the debug menu, select COM as your target and hit OK.
+2. Boot your target VM, open a `cmd.exe` prompt with Administrator privileges and run:
+
+```
+bcdedit /debug on
+bcdedit /dbgsettings serial debugport:1 baudrate:115200
+```
+
+3. Reboot your target VM.
+4. Run `scripts/serial-bridge.sh` from this repository with the names of the VMs. For example `./scripts/serial-bridge.sh windows10-1 windows10-2`.
+5. As the target VM is booting the `windbg` session will activate.
+4. Select the `Debug -> Break` option in `windbg` to activate debugging (you can also wait till Windows finished booting completely).
+5. Place your breakpoint(s) into the target (for example `bu sioctl!SioctlDeviceControl`)
+6. Resume the VM `Debug -> Go`
+7. Trigger the execution of your target
+8. When the start breakpoint is caught by `windbg` note what the first byte is at your target RIP
+9. Resume the VM `Debug -> Go`
+10. Start kfx in dom0 with `--setup --harness breakpoint --start-byte <first_byte>` where <first_byte> is the byte you found above in hex (for example `0x48`)
+11. Trigger the execution of your target again
+12. kfx will catch when the breakpoint triggers now instead of windbg
+13. You can start fuzzing your target
+
+
+
+
