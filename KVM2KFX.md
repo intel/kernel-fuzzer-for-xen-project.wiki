@@ -108,7 +108,7 @@ Create new save file as necessary.
 
 ## Xen setup
 
-### 0. Transfer saved files KVM host
+### 0. Transfer saved files from KVM host
 ```
 scp <vmname>-* user@xen.host
 ```
