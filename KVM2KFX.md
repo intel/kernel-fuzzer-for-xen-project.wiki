@@ -69,7 +69,7 @@ The VM state should show as paused in `virsh list`
 ### 7. Save VM
 
 ```
-sudo ./scripts/kvm2kfx <vmname>
+sudo ./scripts/kvm2kfx.sh <vmname>
 ```
 
 Several files should now be in your folder: `<vmname>-{regmap, memmap, vmcore}`;
