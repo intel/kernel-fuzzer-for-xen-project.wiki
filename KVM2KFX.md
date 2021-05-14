@@ -110,7 +110,7 @@ Create new save file as necessary.
 
 ### 0. Transfer saved files from KVM host
 ```
-scp <vmname>-* user@xen.host
+scp <vmname>-* user@xen.host:~
 ```
 
 ### 1. Create VM shell for transplant
