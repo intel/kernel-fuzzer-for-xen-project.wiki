@@ -68,7 +68,7 @@ cd ..
 git clone https://github.com/libvmi/libvmi
 cd libvmi
 autoreconf -vif
-./configure --disable-xen --disable-bareflank --disable-file --disable-page-cache
+./configure --disable-xen --disable-bareflank --disable-file
 make
 sudo make install
 ```
@@ -150,13 +150,15 @@ GRUB_TERMINAL="console serial"
 
 ## 15. Shut down VM and copy the VM's XML to a file
 
-Make sure to assign only a single vCPU to the VM and as little memory as possible (1GB for example).
+You can copy-paste from virt-manager or use `virsh dumpxml <domainname>`.
 
-Required to have:
+Edit the XML and make sure to assign only a single vCPU to the VM and as little memory as possible (1GB for example).
+
+Also make additional changes required in the XML:
  - `<domain xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0" type="kvm">`
  - `<memballoon model="none"/>`
  - `<emulator>/opt/qemu-vmi/bin/qemu-system-x86_64</emulator>`
- - `<qemu:commandline>` parts
+ - `<qemu:commandline>` block (see below)
 
 For example:
 ```
@@ -293,7 +295,10 @@ This will generate a couple files, one of which will be `ubuntu20.04-memmap`.
 ./dmamonitor --domain ubuntu20.04 --json /path/to/kernel.json --memmap ubuntu20.04-memmap --wait-for-cr3
 ```
 
-The dmamonitor tool will monitor the guest's DMA API usage and create snapshots of each unique DMA access observed based on the stacktrace at the EPT violations.
+The dmamonitor tool will monitor the guest's DMA API usage and create snapshots of each unique DMA access observed based on the stacktrace at the EPT violations. This can potentially create hundreds of snapshots.
+
+To limit snapshots use `--stack-frames <number>` to fingerprint DMA access context based on the top <number> of frames on the stack.
+Alternatively boot the system once with no `--memmap <memmap>` specified but using `--stacktrace --stack-save-unique stacktrace`. This will create a file `stacktrace` showing all the observed DMA access context and their assosciated key. You can capture a snapshot for a specific key by booting the VM again and using `--memmap <memmap> --stack-save-key <key>`.
 
 
 # Setup Xen
@@ -339,7 +344,7 @@ tar xvf ../snapshot-40.tar.gz
 Create fork and run stepper:
 ```
 forkvm <transplant_domid>
-stepper --domid <fork_domid> --limit 2500000 --stop-on-sysret --stop-on-halt > stepper.log
+stepper --domid <fork_domid> --limit 2500000 --stop-on-sysret > stepper.log
 ```
 
 Check which of the addresses show in the stepper.log from the `stacktrace-*` file.
