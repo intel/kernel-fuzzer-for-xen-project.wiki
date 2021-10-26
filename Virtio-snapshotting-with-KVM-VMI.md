@@ -338,7 +338,7 @@ xl rename transplant snapshot-40
 mkdir snapshot-40
 cd snapshot-40
 tar xvf ../snapshot-40.tar.gz
-~/kernek-fuzzer-for-xen-project/xen-transplant $(xl domid snapshot-40) regs-40.csv memmap-40 vmcore-40
+~/kernel-fuzzer-for-xen-project/xen-transplant $(xl domid snapshot-40) regs-40.csv memmap-40 vmcore-40
 ```
 
 ## 5. Find fuzzing end-point:
@@ -368,5 +368,5 @@ rwmem --domid <transplant_domid> --read $(cat memaccess-*) --limit 100 --file in
 
 ```
 mkdir output
-~/kfx/AFLplusplus/afl-fuzz -i input -o output -- kfx --domid $(xl domid snapshot-40) --json kernel.json --address $(cat memaccess-40) --input @@ --input-limit 100 --ptcov --harness breakpoint --start-byte 0x90
+~/kernel-fuzzer-for-xen-project/AFLplusplus/afl-fuzz -i input -o output -- kfx --domid $(xl domid snapshot-40) --json kernel.json --address $(cat memaccess-40) --input @@ --input-limit 100 --ptcov --harness breakpoint --start-byte 0x90
 ```
