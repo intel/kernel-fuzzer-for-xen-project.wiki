@@ -1,4 +1,4 @@
-# Setup KVM
+# Capture full-system snapshot when DMA access is observed on KVM
 
 ## 1. Grab KVM-VMI repository
 
@@ -301,15 +301,17 @@ To limit snapshots use `--stack-frames <number>` to fingerprint DMA access conte
 Alternatively boot the system once with no `--memmap <memmap>` specified but using `--stacktrace --stack-save-unique stacktrace`. This will create a file `stacktrace` showing all the observed DMA access context and their assosciated key. You can capture a snapshot for a specific key by booting the VM again and using `--memmap <memmap> --stack-save-key <key>`.
 
 
-# Setup Xen
+# Fuzzing setup on Xen
 
 ## 1. Install Xen & KF/x
 Follow instructions from https://github.com/intel/kernel-fuzzer-for-xen-project
 
-
 ## 2. Transfer snapshot files from KVM host
 
 ## 3. Create VM transplant shell to load KVM state into
+
+Make sure memory is at least `1.5x~2x` the memory size that was set on KVM
+
 ```
 cat >transplant.cfg <<EOL
 name="transplant"
