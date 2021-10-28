@@ -1,3 +1,11 @@
+# Description
+
+The following instruction detail the setup of capturing system state of a KVM virtual machine and transfering that state to Xen to be fuzzed. The original target of this setup was Virtio (virtio-net, virtio-blk and virtio-console) but could technically be performed for any target code that's running on top of KVM.
+
+The setup relies on observing memory accesses performed by the KVM VM on memory that's designated for _DMA_. For each memory access the stack is unwound to determine the context of the memory access. For each unique stack-trace we can choose to take a full-system snapshot automatically. Since this can lead to several hundred snapshots it is also possible to limit the number of stack-frames that are used to calculate the access context. For example, by limiting the stack-trace to consider only the top 5 stack frames the number of snapshots taken are only around ~70.
+
+![](https://pbs.twimg.com/media/FAkCO9SUcAAt4HM?format=jpg)
+
 # Capture full-system snapshot when DMA access is observed on KVM
 
 ## 1. Grab KVM-VMI repository
