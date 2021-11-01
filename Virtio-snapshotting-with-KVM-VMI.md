@@ -18,7 +18,7 @@ git clone https://github.com/KVM-VMI/kvm-vmi.git --recursive
 ## 2. Install dependencies
 
 ```
-sudo apt-get install libpixman-1-dev pkg-config zlib1g-dev libglib2.0-dev dh-autoreconf git build-essential cmake bc fakeroot flex bison libelf-dev libssl-dev ncurses-dev libvirt-daemon-system qemu-kvm bridge-utils dnsmasq libjson-c-dev libvirt-dev libcapstone-dev virt-manager golang-go autoconf-archive
+sudo apt-get install libpixman-1-dev pkg-config zlib1g-dev libglib2.0-dev dh-autoreconf git build-essential cmake bc fakeroot flex bison libelf-dev libssl-dev ncurses-dev libvirt-daemon-system qemu-kvm bridge-utils dnsmasq libjson-c-dev libvirt-dev libcapstone-dev virt-manager golang-go autoconf-archive libunwind-dev
 ```
 
 
