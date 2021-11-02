@@ -25,7 +25,7 @@ cd ..
 ### 3. Patch QEMU
 
 ```
-git clone https://github.com/qemu/qemu
+wget https://download.qemu.org/qemu-6.0.1.tar.xz
 cd qemu
 git am ../patches/0001-qemu-*.patch
 git am ../pathces/0002-qemu-*.patch
