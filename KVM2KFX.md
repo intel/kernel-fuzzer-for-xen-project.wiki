@@ -4,6 +4,13 @@ Transplanting a KVM VM for fuzzing on Xen.
 
 ## KVM setup
 
+### 0. Grab git repo
+
+```
+cd ~
+git clone https://github.com/intel/kernel-fuzzer-for-xen-project
+```
+
 ### 1. Install build dependencies
 
 ```
@@ -13,13 +20,14 @@ sudo apt-get install build-essential bc fakeroot flex bison libelf-dev libssl-de
 ### 2. Patch Linux
 
 ```
-git clone https://github.com/torvalds/linux
-cd linux
-git am ../patches/0001-linux-kfx-cpuid-vmexit.patch
+wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.tar.xz
+tar xvf linux-5.15.tar.xz
+cd linux-5.15
+patch -p1 < ~/kernel-fuzzer-for-xen-project/patches/0001-linux-kfx-cpuid-vmexit.patch
 make defconfig
 make deb-pkg
 sudo dpkg -i ../linux-image-*
-cd ..
+cd ~
 ```
 
 ### 3. Patch QEMU
@@ -28,8 +36,8 @@ cd ..
 wget https://download.qemu.org/qemu-6.0.1.tar.xz
 tar xvf qemu-6.0.1.tar.xz
 cd qemu-6.0.1
-git am ../patches/0001-qemu-*.patch
-git am ../pathces/0002-qemu-*.patch
+patch -p1 < ~/kernel-fuzzer-for-xen-project/patches/0001-qemu-*.patch
+patch -p1 < ~/kernel-fuzzer-for-xen-project/pathces/0002-qemu-*.patch
 ./configure --target-list=x86_64-softmmu --prefix=/opt/qemu-kfx
 make
 sudo make install
