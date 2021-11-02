@@ -26,7 +26,8 @@ cd ..
 
 ```
 wget https://download.qemu.org/qemu-6.0.1.tar.xz
-cd qemu
+tar xvf qemu-6.0.1.tar.xz
+cd qemu-6.0.1
 git am ../patches/0001-qemu-*.patch
 git am ../pathces/0002-qemu-*.patch
 ./configure --target-list=x86_64-softmmu --prefix=/opt/qemu-kfx
