@@ -1,6 +1,6 @@
 # KVM2KFX
 
-Transplanting a KVM VM for fuzzing on Xen. 
+Transplanting a KVM VM for fuzzing on Xen. The following instructions detail how to install a KVM host kernel + QEMU that will pause on the execution of a magic `CPUID` instruction executed in a guest VM. Using the magic instruction we can precisely pause the VM as part of a fuzzing harness at the start point. Once the VM is paused, the VM state (memory + CPU) can be exported and then loaded up on Xen for fuzzing using KF/x.
 
 ## KVM setup
 
@@ -78,7 +78,7 @@ The VM state should show as paused in `virsh list`
 ### 7. Save VM
 
 ```
-sudo ./scripts/kvm2kfx.sh <vmname>
+sudo ~/kernel-fuzzer-for-xen-project/scripts/kvm2kfx.sh <vmname>
 ```
 
 Several files should now be in your folder: `<vmname>-{regmap, memmap, vmcore}`;
@@ -148,5 +148,5 @@ Note the transplant VMs domainid.
 ### 2. Transplant the VM
 
 ```
-./xen-transplant <transplant_domainid> <vmname>-regmap <vmname>-memmap <vmname>-vmcore
+~/kernel-fuzzer-for-xen-project/xen-transplant <transplant_domainid> <vmname>-regmap <vmname>-memmap <vmname>-vmcore
 ```
