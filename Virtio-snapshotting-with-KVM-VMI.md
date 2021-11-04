@@ -28,7 +28,7 @@ sudo apt-get install libpixman-1-dev pkg-config zlib1g-dev libglib2.0-dev dh-aut
 cd kvm-vmi/kvm
 ```
 
-You can re-use your existing kernel configuration and run `make olddefconfig` or just run `make defconfig` to go with defaults. Then enable the following option:
+You can re-use your existing kernel configuration and run `make olddefconfig` or just run `make x86_64_defconfig` to go with defaults. Then enable the following option:
 ```
 CONFIG_KVM_INTROSPECTION=y
 ```
@@ -113,7 +113,7 @@ Apply kfx_dma_log patch:
 git am ~/kernel-fuzzer-for-xen-project/patches/0001-kfx_dma_log-virtio-snapshotting.patch
 ```
 
-Use existing config and run `make olddefconfig` or just use defaults via `make defconfig`
+Use existing config and run `make olddefconfig` or just use defaults via `make x86_64_defconfig`
 
 Then enable the following options:
 ```
