@@ -24,7 +24,7 @@ wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.tar.xz
 tar xvf linux-5.15.tar.xz
 cd linux-5.15
 patch -p1 < ~/kernel-fuzzer-for-xen-project/patches/0001-linux-kfx-cpuid-vmexit.patch
-make defconfig
+make x86_64_defconfig
 make deb-pkg
 sudo dpkg -i ../linux-image-*
 cd ~
