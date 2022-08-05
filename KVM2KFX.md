@@ -83,7 +83,7 @@ sudo ~/kernel-fuzzer-for-xen-project/scripts/kvm2kfx.sh <vmname>
 
 Several files should now be in your folder: `<vmname>-{regmap, memmap, vmcore}`;
 
-### 7. Change CPUID that the VM will pause on:
+### 8. Change CPUID that the VM will pause on:
 
 For example to use `0x13371338` instead of the default `0x13371337`:
 
