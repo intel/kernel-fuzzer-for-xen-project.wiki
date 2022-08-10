@@ -300,7 +300,7 @@ This will generate a couple files, one of which will be `ubuntu20.04-memmap`.
 20. Start DMA monitor while VM is at the GRUB screen:
 
 ```
-./dmamonitor --domain ubuntu20.04 --json /path/to/kernel.json --memmap ubuntu20.04-memmap --wait-for-cr3
+./dmamonitor --domain ubuntu20.04 --json /path/to/kernel.json --memmap ubuntu20.04-memmap --wait-for-cr3 --kvmi /tmp/introspector
 ```
 
 The dmamonitor tool will monitor the guest's DMA API usage and create snapshots of each unique DMA access observed based on the stacktrace at the EPT violations. This can potentially create hundreds of snapshots.
