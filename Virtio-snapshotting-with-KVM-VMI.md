@@ -62,7 +62,8 @@ echo "/opt/qemu-vmi/bin/qemu-system-x86_64 PUx," | sudo tee /etc/apparmor.d/loca
 
 ## 5. Compile libkvmi
 ```
-cd kvm-vmi/libkvmi
+git clone https://github.com/libvmi/libkvmi
+cd libkvmi
 ./bootstrap
 ./configure
 make
