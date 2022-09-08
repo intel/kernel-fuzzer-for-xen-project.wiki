@@ -350,15 +350,11 @@ tar xvf ../snapshot-40.tar.gz
 ~/kernel-fuzzer-for-xen-project/xen-transplant $(xl domid snapshot-40) regs-40.csv memmap-40 vmcore-40
 ```
 
-## 5. Find fuzzing end-point:
+## 5. Find fuzzing end-point
 
-Create fork and run stepper:
 ```
-forkvm <transplant_domid>
-stepper --domid <fork_domid> --limit 2500000 --stop-on-sysret > stepper.log
+~/kernel-fuzzer-for-xen-project/scripts/stack_pop_check.sh $(xl domid snapshot-40) 2500000 stacktrace-40
 ```
-
-Check which of the addresses show in the stepper.log from the `stacktrace-*` file.
 
 ## 6. Insert breakpoint at RIP found
 
