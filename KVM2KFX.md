@@ -53,7 +53,7 @@ sudo reboot
 
 ### 5. Create VM with new QEMU
 
-In your VM's config, change emulator line of VM in XML config:
+When using virsh in your VM's config, change emulator line of VM in XML config:
 
 ```
    <emulator>/opt/qemu-kfx/bin/qemu-system-x86_64</emulator>
@@ -64,6 +64,8 @@ For example in virt-manager you can edit the VM's configuration XML after you en
 Also make sure your VM has only a single CPU! Multi-CPU VMs are not currently supported.
 
 After you change the config make sure to save it, and then start your VM.
+
+Note: If you are launching the VM with QEMU directly just use `/opt/qemu-kfx/bin/qemu-system-x86_64` as your QEMU and add `-qmp tcp:127.0.0.1:44444,server,nowait -monitor telnet:127.0.0.1:55555,server,nowait` so that you can issue the required monitor and qmp commands to QEMU directly. Adjust the scripts and commands described here accordingly.
 
 ### 6. Execute magic CPUID in VM
 
