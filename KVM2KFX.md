@@ -117,6 +117,19 @@ cpuid -l 0x13371338
 
 Create new save file as necessary.
 
+If you are not using virsh you can pass the required qmp command to QEMU by piping
+
+```
+{ "execute": "qmp_capabilities" }
+{ "execute": "kfx", "arguments": { "cpuid": 332376504 } }
+```
+
+to a tool like netcat:
+
+```
+cat change-cpuid.txt | nc 127.0.0.1 44444
+```
+
 ## Xen setup
 
 ### 0. Transfer saved files from KVM host
