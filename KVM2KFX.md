@@ -148,8 +148,9 @@ memory = 9000
 vcpus = 1
 type = "hvm"
 hap = 1
-vga="none"
-vnc=0
+vga = "none"
+vnc = 0
+vmtrace_buf_kb = 65536
 ```
 
 Run:
